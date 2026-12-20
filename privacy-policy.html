@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — SpySpotter</title>
+  <link rel="icon" type="image/png" href="assets/app-icon.png">
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #0D1117; color: #F0F6FC; margin: 0; padding: 32px 18px; line-height: 1.65; }
+    main { max-width: 780px; margin: 0 auto; background: #161B22; border: 1px solid #30363D; border-radius: 12px; padding: 32px 36px; }
+    a { color: #2DD4BF; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    h1 { color: #2DD4BF; margin-top: 0; font-size: 28px; }
+    h2 { color: #F0F6FC; margin-top: 26px; font-size: 18px; border-bottom: 1px solid #30363D; padding-bottom: 6px; }
+    p, li { color: #CBD5E1; font-size: 15px; }
+    code { background: #0D1117; padding: 2px 6px; border-radius: 4px; color: #2DD4BF; }
+    .meta { color: #94A3B8; font-size: 13.5px; margin-bottom: 22px; }
+    .nav { margin-bottom: 18px; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="nav"><a href="index.html">&larr; Back to SpySpotter</a> &bull; <a href="terms.html">Terms of Service</a></div>
+    <h1>Privacy Policy — SpySpotter</h1>
+    <div class="meta">
+      <strong>Effective Date:</strong> December 18, 2026 &bull;
+      <strong>Developer:</strong> Wright Digital, LLC &bull;
+      <strong>Website:</strong> <a href="https://spyspotter.app">spyspotter.app</a> &bull;
+      <strong>Contact:</strong> <a href="mailto:support@spyspotter.app">support@spyspotter.app</a>
+    </div>
+
+    <h2>1. Summary</h2>
+    <p>SpySpotter is an on-device privacy and anti-stalkerware security application developed by <strong>Wright Digital, LLC</strong>. We do not collect, transmit, sell, or share your personal data, browsing history, DNS queries, installed app lists, or device identifiers. All security audits and DNS inspections happen strictly locally on your device.</p>
+
+    <h2>2. Android VpnService Disclosure</h2>
+    <p>SpySpotter's optional <strong>DNS Watchdog</strong> uses Android's <code>VpnService</code> API to create a local, on-device VPN interface solely to inspect outbound DNS domain queries (UDP port 53) against an on-device list of known stalkerware domains.</p>
+    <ul>
+      <li><strong>No remote VPN server:</strong> SpySpotter does not route your internet traffic through any external VPN server or third-party proxy.</li>
+      <li><strong>No traffic logging or exfiltration:</strong> DNS queries are inspected in memory on your device and forwarded directly to your network's upstream DNS resolver (or blocked locally if they match a known stalkerware indicator).</li>
+      <li><strong>User control:</strong> The DNS Watchdog is strictly opt-in, requires your explicit consent before starting, and can be stopped at any time from the app or Android system settings.</li>
+    </ul>
+
+    <h2>3. Data Stored Locally on Your Device</h2>
+    <p>The following preferences and logs are stored strictly in private on-device app storage and never leave your phone:</p>
+    <ul>
+      <li>Your optional salted SHA-256 PIN lock hash (never stored in plaintext).</li>
+      <li>Your launcher icon disguise preference (SpySpotter, Calculator, or Notes).</li>
+      <li>Local DNS Watchdog alert history and Account Checkup checklist progress.</li>
+      <li>Cached open-source stalkerware indicator lists for offline scanning.</li>
+    </ul>
+
+    <h2>4. Threat Indicator Feed Updates</h2>
+    <p>To keep stalkerware domain detection up to date, SpySpotter periodically downloads the public open-source indicator feed from <a href="https://github.com/AssoEchap/stalkerware-indicators">AssoEchap/stalkerware-indicators</a> (licensed under CC-BY). This is a standard read-only HTTPS GET request containing no user account, device ID, or personal telemetry.</p>
+
+    <h2>5. SpySpotter Desktop</h2>
+    <p>SpySpotter Desktop (for Android USB ADB and local unencrypted iPhone backups) runs completely offline on your computer. Scan results and exported HTML reports remain strictly on your local filesystem.</p>
+
+    <h2>6. Children's Privacy</h2>
+    <p>SpySpotter is not directed to children under 13 and does not knowingly collect personal information from anyone.</p>
+
+    <h2>7. Changes &amp; Contact</h2>
+    <p>If we update this Privacy Policy, we will post the revised version at <code>https://spyspotter.app/privacy-policy.html</code> with an updated effective date. Questions or requests can be sent to <a href="mailto:support@spyspotter.app">support@spyspotter.app</a>.</p>
+  </main>
+</body>
+</html>

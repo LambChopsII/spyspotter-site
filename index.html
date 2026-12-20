@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SpySpotter — On-Device Privacy &amp; Anti-Stalkerware Protection</title>
+  <style>
+    :root {
+      --bg: #0D1117;
+      --surface: #161B22;
+      --surface-alt: #1F2630;
+      --border: #30363D;
+      --teal: #2DD4BF;
+      --teal-dark: #042F2E;
+      --teal-soft: rgba(45, 212, 191, 0.12);
+      --amber: #FBBF24;
+      --red: #F87171;
+      --text: #F0F6FC;
+      --muted: #9CA3AF;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--teal); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    img { max-width: 100%; height: auto; display: block; }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(13, 17, 23, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 68px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 0.02em;
+      color: var(--text);
+    }
+    .brand img {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--teal);
+      color: var(--teal-dark);
+    }
+    .btn-primary:hover { background: #5EEAD4; text-decoration: none; }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-secondary:hover { background: var(--surface-alt); border-color: var(--teal); text-decoration: none; }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 48px;
+      background: radial-gradient(circle at 20% 0%, rgba(45, 212, 191, 0.14), transparent 52%);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--teal-soft);
+      border: 1px solid rgba(45, 212, 191, 0.35);
+      color: var(--teal);
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      margin: 0 0 26px;
+      color: var(--muted);
+      font-size: 1.06rem;
+      max-width: 560px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .trust-row span strong { color: var(--text); }
+    .hero-visual {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Sections */
+    section { padding: 56px 0; }
+    .section-head {
+      max-width: 680px;
+      margin-bottom: 32px;
+    }
+    .section-head h2 {
+      margin: 0 0 8px;
+      font-size: clamp(1.5rem, 2.6vw, 2rem);
+      letter-spacing: -0.015em;
+    }
+    .section-head p { margin: 0; color: var(--muted); }
+
+    /* Feature Grid */
+    .cards-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+    .card-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--teal);
+      margin-bottom: 8px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 1.08rem; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.94rem; }
+
+    /* Two-tier comparison */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 620px;
+    }
+    th, td {
+      text-align: left;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.93rem;
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-alt);
+      color: var(--muted);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    tr:last-child td { border-bottom: none; }
+    td strong { color: var(--text); }
+
+    /* Downloads */
+    .download-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    .dl-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .dl-card.featured { border-color: rgba(45, 212, 191, 0.5); }
+    .dl-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Safety banner */
+    .safety-box {
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.09), rgba(248, 113, 113, 0.08));
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .safety-box h3 { margin: 0 0 8px; color: var(--amber); }
+    .safety-box p { margin: 0; color: var(--text); font-size: 0.95rem; }
+
+    /* Privacy section */
+    .privacy-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+    .privacy-card h3 { margin: 20px 0 8px; font-size: 1.05rem; color: var(--teal); }
+    .privacy-card p, .privacy-card li { color: var(--muted); font-size: 0.94rem; }
+    .privacy-card code {
+      background: var(--bg);
+      color: var(--teal);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 0.88em;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 40px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 520px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+    }
+    .modal h3 { margin: 0 0 8px; color: var(--teal); }
+    .modal p { margin: 0 0 14px; color: var(--muted); font-size: 0.93rem; }
+    .code-block {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.85rem;
+      color: var(--text);
+      overflow-x: auto;
+      margin-bottom: 14px;
+    }
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid, .cards-3, .download-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-bar">
+      <a href="#top" class="brand">
+        <img src="assets/app-icon.png" alt="SpySpotter Logo">
+        <span>SPYSPOTTER</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#features">Features</a>
+        <a href="#mobile-vs-desktop">Mobile vs. Desktop</a>
+        <a href="#downloads">Downloads</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+      </nav>
+      <a href="#downloads" class="btn btn-primary">Get SpySpotter</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="pill">100% On-Device &bull; Zero Cloud Tracking</div>
+          <h1>Detect Stalkerware &amp; Covert Phone Monitoring—Privately.</h1>
+          <p>
+            SpySpotter pairs a lightweight Android watchdog with a deep USB desktop forensic scanner.
+            Catch abused permissions, hidden sideloaded apps, and stalkerware server connections without
+            uploading a single byte of your personal data.
+          </p>
+          <div class="hero-actions">
+            <a href="#downloads" class="btn btn-primary">Download Now</a>
+            <a href="#mobile-vs-desktop" class="btn btn-secondary">Compare Mobile &amp; Desktop</a>
+          </div>
+          <div class="trust-row">
+            <span><strong>No Ads</strong> or analytics</span>
+            <span><strong>Open IOCs</strong> Echap + AmnestyTech + Intellexa</span>
+            <span><strong>Local VPN</strong> DNS-only</span>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img src="assets/feature-banner.jpg" alt="SpySpotter — On-Device Privacy & Stalkerware Monitor">
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="container">
+        <div class="section-head">
+          <h2>Built Around Real-World Stalking Vectors</h2>
+          <p>Most phone spying relies on abused Android privileges, sideloaded APKs, or shared cloud accounts—not Hollywood exploits.</p>
+        </div>
+        <div class="cards-3">
+          <div class="card">
+            <div class="card-badge">Real-Time Watchdog</div>
+            <h3>Local DNS Threat Blocking</h3>
+            <p>Runs an on-device DNS-only VPN that checks lookups against Echap's open-source stalkerware domains, sinkholes matches, and saves persistent local alerts.</p>
+          </div>
+          <div class="card">
+            <div class="card-badge">Privilege Auditor</div>
+            <h3>High-Risk Access Detection</h3>
+            <p>Flags third-party apps holding Accessibility Services, Device Administrator control, Notification Listeners (SMS/2FA interception), or unknown VPNs.</p>
+          </div>
+          <div class="card">
+            <div class="card-badge">Safety-First UX</div>
+            <h3>PIN Lock &amp; Disguised Icons</h3>
+            <p>Protect your audit behind a salted SHA-256 PIN lock, disguise the launcher icon as Calculator or Notes, and follow guided account &amp; location checkups.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="mobile-vs-desktop">
+      <div class="container">
+        <div class="section-head">
+          <h2>Two Tiers: Daily Mobile Guard + Deep USB Forensics</h2>
+          <p>Android's app sandbox limits what any Play Store app can inspect. Plug your phone into SpySpotter Desktop over USB to go deeper.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Capability</th>
+                <th>SpySpotter Mobile (Android)</th>
+                <th>SpySpotter Desktop (Android ADB & iOS Backups)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Best for</strong></td>
+                <td>Continuous daily protection, sensor watchdog &amp; Shizuku Deep Scan</td>
+                <td>Deep USB Android forensic audits, iPhone backups &amp; iOS <code>sysdiagnose</code> scans</td>
+              </tr>
+              <tr>
+                <td><strong>Threat intelligence</strong></td>
+                <td>Local DNS-only VPN synced with Echap, AmnestyTech (Pegasus/Cytrox) &amp; Intellexa</td>
+                <td>Synced Echap, AmnestyTech Pegasus/Cytrox STIX2 &amp; Intellexa feeds across Android &amp; iOS</td>
+              </tr>
+              <tr>
+                <td><strong>Hidden apps &amp; quarantine</strong></td>
+                <td>Privilege audit, VirusTotal SHA-256 lookup &amp; one-tap Shizuku Freeze/Unfreeze</td>
+                <td>Full third-party &amp; iconless inventory, on-device APK SHA-256, AppOps &amp; one-click Shizuku USB starter</td>
+              </tr>
+              <tr>
+                <td><strong>Zero-click early warnings</strong></td>
+                <td><code>dumpsys dropbox</code> crash telemetry, fileless/tmp process scan, patch-age &amp; reboot hygiene</td>
+                <td>iOS <code>Shutdown.log</code> / <code>sysdiagnose</code> anomaly analyzer + Android process &amp; crash heuristics</td>
+              </tr>
+              <tr>
+                <td><strong>Forensic evidence</strong></td>
+                <td>Tamper-evident local alert history &amp; signed evidence export</td>
+                <td>Standalone printable HTML &amp; JSON forensic reports with SHA-256 integrity seal</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="downloads">
+      <div class="container">
+        <div class="section-head">
+          <h2>Download SpySpotter</h2>
+          <p>Free, open-intelligence protection from Wright Digital, LLC. Direct downloads are signed and published via GitHub Releases.</p>
+        </div>
+        <div class="download-grid">
+          <div class="dl-card featured">
+            <div>
+              <div class="card-badge">Android 8.0+ &bull; Direct Pro Edition</div>
+              <h3>SpySpotter Mobile Pro — v1.1.0-pro</h3>
+              <p style="color:var(--muted); margin:8px 0 12px; font-size:0.94rem;">
+                Includes Local DNS Watchdog, Live Mic/Camera Sensor Watchdog, Privilege Auditor, Shizuku Deep Scan, Zero-Click Early-Warning Telemetry, VirusTotal SHA-256 lookup, and one-tap App Quarantine.
+              </p>
+              <div style="background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:10px 12px; font-size:0.78rem; color:var(--muted); word-break:break-all;">
+                <strong style="color:var(--teal);">APK SHA-256:</strong><br>
+                <code style="color:var(--text);">b2e053f34ae2528cc00dcbae345209bc1158ab7fa07514223420afa55d335a6c</code>
+              </div>
+            </div>
+            <div class="dl-btns">
+              <a href="https://github.com/LambChopsII/spyspotter/releases/download/v1.2.0/spyspotter-pro-v1.1.0.apk" class="btn btn-primary">Download Pro APK (1.3 MB)</a>
+              <span class="btn btn-secondary" style="cursor:default; opacity:0.8;">Google Play Edition — Coming Soon</span>
+            </div>
+          </div>
+
+          <div class="dl-card">
+            <div>
+              <div class="card-badge">Standalone USB &amp; iOS Forensic App</div>
+              <h3>SpySpotter Desktop — v1.2.0</h3>
+              <p style="color:var(--muted); margin:8px 0 12px; font-size:0.94rem;">
+                Bundles official Android ADB Platform Tools—no Python or developer setup required. Scans Android phones over USB, unencrypted iPhone backups, and iOS <code>sysdiagnose</code> / <code>Shutdown.log</code> archives, plus one-click USB Shizuku activation for Android 8–10.
+              </p>
+            </div>
+            <div class="dl-btns">
+              <a href="https://github.com/LambChopsII/spyspotter/releases/download/v1.2.0/SpySpotterDesktop-windows.zip" class="btn btn-primary">Windows (.zip)</a>
+              <a href="https://github.com/LambChopsII/spyspotter/releases/download/v1.2.0/SpySpotterDesktop-macos.zip" class="btn btn-secondary">macOS (.zip)</a>
+              <a href="https://github.com/LambChopsII/spyspotter/releases/download/v1.2.0/SpySpotterDesktop-linux.tar.gz" class="btn btn-secondary">Linux (.tar.gz)</a>
+              <a href="https://github.com/LambChopsII/spyspotter/releases/tag/v1.2.0" class="btn btn-secondary" target="_blank" rel="noopener">All Release Notes</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="zero-click-transparency" style="padding-top: 12px;">
+      <div class="container">
+        <div class="card" style="border-color: rgba(45, 212, 191, 0.35);">
+          <div class="card-badge">Honest Security Scope</div>
+          <h3>What SpySpotter Detects — Including Zero-Click Spyware</h3>
+          <p style="margin-bottom:10px;">
+            SpySpotter is built to catch consumer stalkerware, covert sideloaded apps, abused Accessibility/Device Admin/MDM controls, and <strong>known mercenary spyware indicators</strong> (NSO Pegasus, Cytrox/Predator, and Intellexa blocklists), along with iOS <code>Shutdown.log</code> and Android native crash/process anomalies.
+          </p>
+          <p>
+            <strong>Transparency note:</strong> No consumer app can guarantee real-time detection of brand-new, unpublished zero-day exploits running purely in memory. For high-risk individuals, pair SpySpotter with current OS security patches, periodic phone reboots, and Apple Lockdown Mode or Google Advanced Protection.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="safety">
+      <div class="container">
+        <div class="safety-box">
+          <h3>Important Safety Reminder Before Removing Suspected Spyware</h3>
+          <p>
+            If SpySpotter flags confirmed stalkerware on your device, <strong>do not uninstall it immediately without a safety plan</strong>.
+            Sudden removal can notify the person monitoring the phone. Consider documenting findings privately, using a separate safe device,
+            and consulting resources from the Coalition Against Stalkerware before making changes.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="privacy">
+      <div class="container">
+        <div class="section-head">
+          <h2>Privacy Policy &amp; VpnService Disclosure</h2>
+          <p>Plain-language commitment: your device security data belongs strictly on your device.</p>
+        </div>
+        <div class="privacy-card">
+          <p style="margin-top:0;"><strong>Effective Date:</strong> December 20, 2026 &bull; <strong>Developer:</strong> Wright Digital, LLC &bull; <strong>Contact:</strong> <a href="mailto:support@spyspotter.app">support@spyspotter.app</a></p>
+          <h3>1. Zero Personal Data Collection</h3>
+          <p>SpySpotter contains no ads, no analytics SDKs, and no tracking libraries. We do not collect, transmit, store externally, or sell your browsing history, DNS logs, installed app lists, or device identifiers.</p>
+          <h3>2. Android VpnService Usage</h3>
+          <p>When you explicitly consent and enable the Local DNS Watchdog, SpySpotter uses Android's <code>VpnService</code> API to create an on-device, DNS-only interface (<code>10.215.173.2/32</code>). Outbound DNS queries are matched locally against open-source stalkerware domains, matches are blocked locally (<code>NXDOMAIN</code>), and clean lookups are forwarded directly to Cloudflare DNS (<code>1.1.1.1</code>). Regular web traffic is never routed through a developer VPN server.</p>
+          <h3>3. Threat Feed Updates &amp; Local Storage</h3>
+          <p>Threat feed updates fetch public indicator lists directly from <code>AssoEchap/stalkerware-indicators</code>, <code>AmnestyTech/investigations</code>, and <code>0n1cOn3/The-Intellexa-Blocklist</code> on GitHub without attaching personal or device identifiers. Saved alerts, checkup progress, and optional PIN locks (salted SHA-256 hashes) stay exclusively in local device storage.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div>&copy; 2026 <strong>Wright Digital, LLC</strong> &bull; SpySpotter &bull; Built for on-device privacy.</div>
+      <div style="display:flex; gap:18px; flex-wrap:wrap;">
+        <a href="#features">Features</a>
+        <a href="#downloads">Downloads</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Safety</a>
+        <a href="mailto:support@spyspotter.app">support@spyspotter.app</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
